@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nusantara Gateway | Gerbang Ekspor Indonesia ke Rusia</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: #f0f4f8; color: #1a2a3f; line-height: 1.5; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 2rem; }
+        
+        /* Header with Logo */
+        .header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; margin-bottom: 2rem; }
+        .logo-area { display: flex; align-items: center; gap: 1rem; }
+        .logo-icon { width: 50px; height: 50px; background: linear-gradient(135deg, #0B2F5F, #1E6B52); border-radius: 16px; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.8rem; }
+        .logo-text h1 { font-size: 1.8rem; font-weight: 800; background: linear-gradient(135deg, #0B2F5F, #1E6B52); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .logo-text p { font-size: 0.75rem; color: #4a627a; }
+        
+        /* Language Toggle */
+        .lang-toggle { display: flex; gap: 8px; background: #eef2f9; padding: 4px; border-radius: 40px; }
+        .lang-btn { background: transparent; border: none; padding: 8px 20px; border-radius: 40px; font-weight: 600; cursor: pointer; transition: 0.2s; font-size: 0.85rem; }
+        .lang-btn.active { background: #1e6b52; color: white; }
+        .lang-btn:not(.active):hover { background: #d4e0e8; }
+        
+        .badge { background: #eef2ff; display: inline-block; padding: 0.3rem 1rem; border-radius: 40px; font-size: 0.7rem; margin-top: 0.5rem; }
+        
+        /* Grid Layout - Equal Height */
+        .two-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 2rem; align-items: stretch; }
+        @media (max-width: 900px) { .two-columns { grid-template-columns: 1fr; } }
+        
+        .card { background: white; border-radius: 24px; padding: 1.5rem; border: 1px solid #e9edf2; box-shadow: 0 4px 12px rgba(0,0,0,0.03); display: flex; flex-direction: column; height: 100%; }
+        .card-title { font-size: 1.2rem; font-weight: 700; margin-bottom: 1rem; display: flex; align-items: center; gap: 10px; border-left: 4px solid #1e6b52; padding-left: 14px; }
+        
+        /* Product Selector */
+        .product-selector { width: 100%; padding: 12px 16px; border-radius: 12px; border: 1px solid #cfdfe8; background: white; font-weight: 500; margin-bottom: 1.5rem; font-size: 1rem; cursor: pointer; }
+        
+        /* Requirement List */
+        .requirements-scroll { flex: 1; max-height: 450px; overflow-y: auto; padding-right: 5px; }
+        .requirement-item { background: #f8fafc; border-radius: 16px; padding: 1rem; margin-bottom: 1rem; border-left: 3px solid #1e6b52; transition: all 0.2s; }
+        .requirement-item:hover { background: #f1f5f9; transform: translateX(2px); }
+        .requirement-title { font-weight: 700; font-size: 0.9rem; color: #1e6b52; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 8px; }
+        .requirement-desc { font-size: 0.85rem; color: #4a627a; margin-bottom: 0.5rem; line-height: 1.4; }
+        .requirement-link { font-size: 0.7rem; color: #0B2F5F; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; margin-top: 4px; }
+        .requirement-link:hover { text-decoration: underline; }
+        
+        /* Risk Item */
+        .risk-item { background: #fef7e0; border-left: 4px solid #e6b12e; padding: 0.9rem; border-radius: 16px; margin-bottom: 0.8rem; transition: all 0.2s; }
+        .risk-item:hover { background: #fef0c0; transform: translateX(2px); }
+        .risk-title { font-weight: 800; font-size: 0.85rem; color: #b8860b; display: flex; align-items: center; gap: 8px; }
+        .risk-desc { font-size: 0.75rem; color: #5b6e8c; margin-top: 6px; line-height: 1.4; }
+        
+        /* Trade Data Table */
+        .data-table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+        .data-table th, .data-table td { padding: 10px 8px; text-align: left; border-bottom: 1px solid #e2e8f0; }
+        .data-table th { background: #f1f5f9; font-weight: 600; }
+        .data-table tr:hover { background: #f8fafc; }
+        
+        /* Insight Card */
+        .insight-card { background: linear-gradient(135deg, #0B2F5F 0%, #1a4a6e 100%); color: white; border-radius: 16px; padding: 1rem; margin-top: 1rem; }
+        .insight-title { font-weight: 700; font-size: 0.85rem; margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+        .insight-text { font-size: 0.8rem; line-height: 1.4; opacity: 0.95; }
+        
+        /* Growth Note */
+        .growth-note { margin-top: 1rem; padding: 0.8rem; background: #eef2fa; border-radius: 12px; border-left: 3px solid #1e6b52; }
+        
+        /* Chatbot */
+        .chat-messages { height: 320px; overflow-y: auto; background: #f9fbfd; border-radius: 20px; padding: 1rem; margin-bottom: 1rem; border: 1px solid #eef2f9; }
+        .message { margin-bottom: 1rem; display: flex; gap: 10px; }
+        .bot-msg { background: #eef2f9; padding: 10px 14px; border-radius: 18px 18px 18px 4px; max-width: 85%; font-size: 0.85rem; line-height: 1.4; }
+        .user-msg { justify-content: flex-end; }
+        .user-msg .bubble { background: #1e6b52; color: white; padding: 10px 14px; border-radius: 18px 18px 4px 18px; max-width: 85%; font-size: 0.85rem; }
+        .chat-input-area { display: flex; gap: 10px; margin-top: 1rem; }
+        .chat-input { flex: 1; padding: 12px 16px; border-radius: 40px; border: 1px solid #cddfe8; font-family: 'Inter', sans-serif; }
+        .btn-primary { background: #1b4d3e; border: none; padding: 0 24px; border-radius: 40px; color: white; font-weight: 600; cursor: pointer; transition: 0.2s; }
+        .btn-primary:hover { background: #0f3e31; }
+        
+        /* Suggestion Buttons */
+        .suggestion-buttons { display: flex; flex-wrap: wrap; gap: 8px; margin: 0.5rem 0 1rem 0; }
+        .suggestion-btn { background: #eef2fa; border: none; padding: 8px 16px; border-radius: 40px; font-size: 0.7rem; cursor: pointer; transition: 0.2s; color: #1e5f4b; font-weight: 500; }
+        .suggestion-btn:hover { background: #d4e0e8; transform: translateY(-1px); }
+        
+        .category-title { font-size: 0.65rem; font-weight: 700; color: #5e6f8d; margin: 8px 0 4px 0; text-transform: uppercase; letter-spacing: 0.5px; display: flex; align-items: center; gap: 6px; }
+        
+        /* Feedback Stars */
+        .feedback-area { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #e2e8f0; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+        .feedback-btn { background: #eef2fa; border: none; padding: 5px 10px; border-radius: 30px; font-size: 0.7rem; cursor: pointer; transition: 0.2s; }
+        .feedback-btn:hover { background: #d4e0e8; transform: scale(1.05); }
+        .feedback-msg { font-size: 0.7rem; color: #1e6b52; margin-left: 10px; }
+        
+        footer { text-align: center; font-size: 0.65rem; color: #7b8ba3; border-top: 1px solid #e2e8f0; padding-top: 1.5rem; margin-top: 2rem; }
+        .source-note { font-size: 0.65rem; color: #888; margin-top: 1rem; text-align: center; }
+        
+        /* KBRI Card */
+        .kbri-card { background: linear-gradient(135deg, #e8f0fe 0%, #dce8f5 100%); border-radius: 16px; padding: 1rem; margin-top: 1rem; border: 1px solid #c5d5ea; }
+        .kbri-title { font-weight: 700; color: #0B2F5F; margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+        .kbri-content { font-size: 0.75rem; line-height: 1.6; color: #1a2a3f; }
+        .kbri-content i { width: 20px; color: #1e6b52; margin-right: 8px; }
+        
+        /* Scrollbar styling */
+        .requirements-scroll::-webkit-scrollbar { width: 4px; }
+        .requirements-scroll::-webkit-scrollbar-track { background: #eef2f9; border-radius: 10px; }
+        .requirements-scroll::-webkit-scrollbar-thumb { background: #1e6b52; border-radius: 10px; }
+        
+        .chat-messages::-webkit-scrollbar { width: 4px; }
+        .chat-messages::-webkit-scrollbar-track { background: #eef2f9; border-radius: 10px; }
+        .chat-messages::-webkit-scrollbar-thumb { background: #1e6b52; border-radius: 10px; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <div class="logo-area">
+            <div class="logo-icon">
+                <i class="fas fa-compass"></i>
+            </div>
+            <div class="logo-text">
+                <h1>Nusantara Gateway</h1>
+                <p id="tagline">Gerbang Ekspor UMKM Indonesia ke Pasar Rusia | Indonesian SME Export Gateway to Russian Market</p>
+            </div>
+        </div>
+        <div class="lang-toggle">
+            <button class="lang-btn active" id="langId">🇮🇩 Indonesia</button>
+            <button class="lang-btn" id="langEn">🇬🇧 English</button>
+        </div>
+    </div>
+
+    <div class="two-columns">
+        <!-- LEFT COLUMN: Product Requirements -->
+        <div class="card">
+            <div class="card-title" id="requirementsTitle">
+                <i class="fas fa-clipboard-list"></i> <span>Persyaratan Ekspor per Produk</span>
+            </div>
+            <select id="productSelect" class="product-selector">
+                <option value="coffee">☕ Kopi (Coffee) - HS 0901</option>
+                <option value="palm">🌴 Minyak Sawit (Palm Oil) - HS 1511</option>
+                <option value="textile">👕 Tekstil & Pakaian Jadi - HS 61-64</option>
+                <option value="processed">🍲 Makanan Olahan (Processed Food) - HS 21</option>
+                <option value="spices">🌶️ Rempah (Spices) - HS 09</option>
+                <option value="handicraft">🎨 Kerajinan (Handicraft) - HS 44, 97</option>
+                <option value="fishery">🐟 Perikanan (Fishery) - HS 03</option>
+            </select>
+            <div class="requirements-scroll" id="requirementsContainer"></div>
+            
+            <!-- KBRI Moscow Contact Card -->
+            <div class="kbri-card" id="kbriCard">
+                <div class="kbri-title" id="kbriTitle">
+                    <i class="fas fa-building"></i> <span>Kedutaan Besar Republik Indonesia - Moskow</span>
+                </div>
+                <div class="kbri-content" id="kbriContent">
+                    <i class="fas fa-map-marker-alt"></i> Novokuznetskaya Ulitsa No. 12, Moscow, 119017<br>
+                    <i class="fas fa-phone"></i> +7 (495) 951-9549 to 51<br>
+                    <i class="fas fa-envelope"></i> moscow.kbri@kemlu.go.id<br>
+                    <i class="fas fa-fax"></i> +7 (495) 951-9550<br>
+                    <i class="fas fa-handshake"></i> <strong>Layanan:</strong> Konsultasi ekspor, informasi pasar, bantuan perizinan, buyer matchmaking
+                </div>
+            </div>
+            
+            <div class="source-note" id="sourceNote">
+                <i class="fas fa-external-link-alt"></i> Sumber: LAMANSITU Kemendag, DEI 2024 KBRI Moskow, EAEU Regulations
+            </div>
+        </div>
+
+        <!-- RIGHT COLUMN: Trade Data -->
+        <div class="card">
+            <div class="card-title" id="tradeTitle">
+                <i class="fas fa-chart-bar"></i> <span>Data Perdagangan Indonesia-Rusia (2024)</span>
+            </div>
+            <table class="data-table">
+                <thead>
+                    <tr><th id="thProduct">Produk</th><th>HS Code</th><th id="thValue">Nilai Ekspor (USD)</th><th id="thShare">Share</th></tr>
+                </thead>
+                <tbody id="tradeTableBody">
+                    <tr><td>Palm Oil</td><td>HS15</td><td>733,9 juta</td><td>55.8%</td></tr>
+                    <tr><td>Cocoa</td><td>HS18</td><td>140,0 juta</td><td>10.7%</td></tr>
+                    <tr><td>Coffee, Spices</td><td>HS09</td><td>116,0 juta</td><td>8.8%</td></tr>
+                    <tr><td>Rubber</td><td>HS40</td><td>64,7 juta</td><td>4.9%</td></tr>
+                    <tr><td>Processed Food</td><td>HS21</td><td>33,2 juta</td><td>2.5%</td></tr>
+                </tbody>
+            </table>
+            
+            <!-- Insight Card -->
+            <div class="insight-card" id="insightCard">
+                <div class="insight-title" id="insightTitle">
+                    <i class="fas fa-lightbulb"></i> <span id="insightTitleText">💡 Insight Utama</span>
+                </div>
+                <div class="insight-text" id="insightText">
+                    <strong>Palm Oil</strong> mendominasi 55.8% ekspor RI ke Rusia, namun <strong>Coffee (+39.2% CAGR)</strong> dan <strong>Cocoa (+37.3% CAGR)</strong> adalah produk dengan pertumbuhan tertinggi. Peluang besar untuk diversifikasi ekspor!
+                </div>
+            </div>
+            
+            <div class="growth-note" id="growthNote">
+                <i class="fas fa-chart-line" style="color: #1e6b52;"></i> <strong>Tren Pertumbuhan Tertinggi (2020-2024):</strong><br>
+                • Coffee, Tea, Spices: <strong>+39.2%</strong> CAGR<br>
+                • Cocoa/Chocolate: <strong>+37.3%</strong> CAGR<br>
+                <span style="font-size:0.7rem; color:#666;">Sumber: Kemendag Single Data Portal (2025)</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- CHATBOT SECTION -->
+    <div class="card" style="margin-bottom: 2rem;">
+        <div class="card-title" id="chatTitle">
+            <i class="fas fa-comment-dots"></i> <span>Tanya Nusantara AI · Asisten Ekspor</span>
+        </div>
+        <div class="chat-messages" id="chatMessages">
+            <div class="message">
+                <div class="bot-msg" id="welcomeMsg">
+                    👋 <strong>Selamat datang di Nusantara Gateway!</strong><br><br>
+                    Saya adalah asisten AI untuk membantu UMKM Indonesia yang ingin ekspor ke Rusia.<br><br>
+                    Klik tombol di bawah atau tanyakan langsung tentang:<br>
+                    • Persyaratan sertifikasi (Halal, EAC)<br>
+                    • Cara mencari importir di Rusia<br>
+                    • Metode pembayaran (sanctions workarounds)<br>
+                    • Regulasi EAEU untuk produk Anda
+                </div>
+            </div>
+        </div>
+        <div class="chat-input-area">
+            <input type="text" id="chatInput" class="chat-input" placeholder="Tanyakan tentang ekspor ke Rusia...">
+            <button id="sendBtn" class="btn-primary" id="sendBtnText">Kirim <i class="fas fa-paper-plane"></i></button>
+        </div>
+        
+        <!-- Suggestion Buttons -->
+        <div id="suggestionButtonsContainer">
+            <div class="category-title" id="cat1"><i class="fas fa-certificate"></i> PERSYARATAN & SERTIFIKASI</div>
+            <div class="suggestion-buttons" id="suggestionCat1">
+                <button class="suggestion-btn" data-question="halal">Sertifikasi Halal untuk Rusia</button>
+                <button class="suggestion-btn" data-question="eac">Sertifikasi EAC (Eurasian Conformity)</button>
+                <button class="suggestion-btn" data-question="dokumen">Dokumen ekspor yang diperlukan</button>
+                <button class="suggestion-btn" data-question="bea_masuk">Bea masuk & pajak impor</button>
+            </div>
+            
+            <div class="category-title" id="cat2"><i class="fas fa-building"></i> MENCARI IMPORTIR DI RUSIA</div>
+            <div class="suggestion-buttons" id="suggestionCat2">
+                <button class="suggestion-btn" data-question="importir_kopi">Importir kopi di Moskow</button>
+                <button class="suggestion-btn" data-question="importir_tekstil">Pembeli tekstil di St. Petersburg</button>
+                <button class="suggestion-btn" data-question="platform_b2b">Platform B2B & marketplace Rusia</button>
+                <button class="suggestion-btn" data-question="kbri_moscow">Kontak KBRI Moscow</button>
+            </div>
+            
+            <div class="category-title" id="cat3"><i class="fas fa-credit-card"></i> PEMBAYARAN & LOGISTIK</div>
+            <div class="suggestion-buttons" id="suggestionCat3">
+                <button class="suggestion-btn" data-question="payment">Metode pembayaran (sanctions)</button>
+                <button class="suggestion-btn" data-question="logistik">Jalur logistik & pengiriman</button>
+                <button class="suggestion-btn" data-question="asuransi">Asuransi ekspor</button>
+            </div>
+            
+            <div class="category-title" id="cat4"><i class="fas fa-chart-line"></i> INFORMASI PASAR</div>
+            <div class="suggestion-buttons" id="suggestionCat4">
+                <button class="suggestion-btn" data-question="konsumsi_kopi">Konsumsi kopi per kota di Rusia</button>
+                <button class="suggestion-btn" data-question="peluang_produk">Produk Indonesia dengan peluang tertinggi</button>
+                <button class="suggestion-btn" data-question="brics">Manfaat BRICS untuk ekspor</button>
+            </div>
+        </div>
+        
+        <!-- Feedback Stars -->
+        <div class="feedback-area">
+            <span id="feedbackLabel" style="font-size:0.7rem;"><i class="fas fa-star" style="color:#f5b042;"></i> Rate this response:</span>
+            <button class="feedback-btn" data-rating="5">⭐⭐⭐⭐⭐</button>
+            <button class="feedback-btn" data-rating="4">⭐⭐⭐⭐</button>
+            <button class="feedback-btn" data-rating="3">⭐⭐⭐</button>
+            <button class="feedback-btn" data-rating="2">⭐⭐</button>
+            <button class="feedback-btn" data-rating="1">⭐</button>
+            <span id="feedbackMsg" class="feedback-msg"></span>
+        </div>
+    </div>
+
+    <footer>
+        <i class="fas fa-globe"></i> Nusantara Gateway · Tugas Akhir / Thesis Project<br>
+        Data bersumber dari: Kementerian Perdagangan RI, BPS, DEI 2024 KBRI Moskow, LAMANSITU Kemendag, dan EAEU Regulations<br>
+        <strong>⚠️ Sistem ini adalah prototype. Selalu verifikasi ke sumber resmi sebelum ekspor.</strong>
+    </footer>
+</div>
+
+<script>
+    // ==================== BILINGUAL TEXT DATABASE ====================
+    let currentLang = 'id';
+    
+    const texts = {
+        id: {
+            requirementsTitle: "Persyaratan Ekspor per Produk",
+            tradeTitle: "Data Perdagangan Indonesia-Rusia (2024)",
+            thProduct: "Produk",
+            thValue: "Nilai Ekspor (USD)",
+            thShare: "Share",
+            chatTitle: "Tanya Nusantara AI · Asisten Ekspor",
+            sendBtn: "Kirim",
+            feedbackLabel: "Rate this response:",
+            kbriTitle: "Kedutaan Besar Republik Indonesia - Moskow",
+            kbriServices: "Layanan: Konsultasi ekspor, informasi pasar, bantuan perizinan, buyer matchmaking",
+            insightTitle: "💡 Insight Utama",
+            insightText: "<strong>Palm Oil</strong> mendominasi 55.8% ekspor RI ke Rusia, namun <strong>Coffee (+39.2% CAGR)</strong> dan <strong>Cocoa (+37.3% CAGR)</strong> adalah produk dengan pertumbuhan tertinggi. Peluang besar untuk diversifikasi ekspor!",
+            welcomeMsg: "👋 <strong>Selamat datang di Nusantara Gateway!</strong><br><br>Saya adalah asisten AI untuk membantu UMKM Indonesia yang ingin ekspor ke Rusia.<br><br>Klik tombol di bawah atau tanyakan langsung tentang:<br>• Persyaratan sertifikasi (Halal, EAC)<br>• Cara mencari importir di Rusia<br>• Metode pembayaran (sanctions workarounds)<br>• Regulasi EAEU untuk produk Anda",
+            cat1: "PERSYARATAN & SERTIFIKASI",
+            cat2: "MENCARI IMPORTIR DI RUSIA",
+            cat3: "PEMBAYARAN & LOGISTIK",
+            cat4: "INFORMASI PASAR",
+            btn_halal: "Sertifikasi Halal untuk Rusia",
+            btn_eac: "Sertifikasi EAC (Eurasian Conformity)",
+            btn_dokumen: "Dokumen ekspor yang diperlukan",
+            btn_bea_masuk: "Bea masuk & pajak impor",
+            btn_importir_kopi: "Importir kopi di Moskow",
+            btn_importir_tekstil: "Pembeli tekstil di St. Petersburg",
+            btn_platform_b2b: "Platform B2B & marketplace Rusia",
+            btn_kbri_moscow: "Kontak KBRI Moscow",
+            btn_payment: "Metode pembayaran (sanctions)",
+            btn_logistik: "Jalur logistik & pengiriman",
+            btn_asuransi: "Asuransi ekspor",
+            btn_konsumsi_kopi: "Konsumsi kopi per kota di Rusia",
+            btn_peluang_produk: "Produk Indonesia dengan peluang tertinggi",
+            btn_brics: "Manfaat BRICS untuk ekspor",
+            sourceNote: "Sumber: LAMANSITU Kemendag, DEI 2024 KBRI Moskow, EAEU Regulations"
+        },
+        en: {
+            requirementsTitle: "Export Requirements by Product",
+            tradeTitle: "Indonesia-Russia Trade Data (2024)",
+            thProduct: "Product",
+            thValue: "Export Value (USD)",
+            thShare: "Share",
+            chatTitle: "Ask Nusantara AI · Export Assistant",
+            sendBtn: "Send",
+            feedbackLabel: "Rate this response:",
+            kbriTitle: "Embassy of the Republic of Indonesia - Moscow",
+            kbriServices: "Services: Export consultation, market information, licensing assistance, buyer matchmaking",
+            insightTitle: "💡 Key Insight",
+            insightText: "<strong>Palm Oil</strong> dominates 55.8% of Indonesia's exports to Russia, but <strong>Coffee (+39.2% CAGR)</strong> and <strong>Cocoa (+37.3% CAGR)</strong> are the fastest-growing products. Great opportunity for export diversification!",
+            welcomeMsg: "👋 <strong>Welcome to Nusantara Gateway!</strong><br><br>I am an AI assistant helping Indonesian SMEs export to Russia.<br><br>Click the buttons below or ask about:<br>• Certification requirements (Halal, EAC)<br>• How to find importers in Russia<br>• Payment methods (sanctions workarounds)<br>• EAEU regulations for your products",
+            cat1: "REQUIREMENTS & CERTIFICATION",
+            cat2: "FINDING IMPORTERS IN RUSSIA",
+            cat3: "PAYMENT & LOGISTICS",
+            cat4: "MARKET INTELLIGENCE",
+            btn_halal: "Halal Certification for Russia",
+            btn_eac: "EAC Certification (Eurasian Conformity)",
+            btn_dokumen: "Required export documents",
+            btn_bea_masuk: "Import duties & taxes",
+            btn_importir_kopi: "Coffee importers in Moscow",
+            btn_importir_tekstil: "Textile buyers in St. Petersburg",
+            btn_platform_b2b: "B2B platforms & marketplaces in Russia",
+            btn_kbri_moscow: "Contact KBRI Moscow",
+            btn_payment: "Payment methods (sanctions workarounds)",
+            btn_logistik: "Logistics & shipping routes",
+            btn_asuransi: "Export insurance",
+            btn_konsumsi_kopi: "Coffee consumption by Russian city",
+            btn_peluang_produk: "Indonesian products with highest opportunities",
+            btn_brics: "BRICS benefits for exports",
+            sourceNote: "Source: LAMANSITU Kemendag, DEI 2024 KBRI Moscow, EAEU Regulations"
+        }
+    };
+
+    // ==================== PRODUCT REQUIREMENTS DATABASE ====================
+    const productRequirements = {
+        coffee: {
+            name_id: "Kopi (Coffee) - HS 0901",
+            name_en: "Coffee - HS 0901",
+            marketNote_id: "Nilai ekspor kopi Indonesia ke Rusia 2024: USD 115,9 juta. Pertumbuhan CAGR +39.2% (2021-2025).",
+            marketNote_en: "Indonesia's coffee exports to Russia 2024: USD 115.9 million. CAGR growth +39.2% (2021-2025).",
+            requirements: [
+                { title_id: "Sertifikasi Halal", title_en: "Halal Certification", desc_id: "Wajib untuk semua produk makanan. Sertifikasi dari BPJPH, diterjemahkan ke bahasa Rusia.", desc_en: "Mandatory for all food products. Certification from BPJPH, translated to Russian.", link: "https://halal.go.id" },
+                { title_id: "Sertifikat Phytosanitary", title_en: "Phytosanitary Certificate", desc_id: "Dari Badan Karantina Pertanian. Menjamin bebas hama dan penyakit.", desc_en: "From the Agricultural Quarantine Agency. Ensures pest and disease-free.", link: "https://karantina.pertanian.go.id" },
+                { title_id: "EAC Certification", title_en: "EAC Certification", desc_id: "Sesuai TR CU 021/2011 (tentang keamanan pangan). Wajib untuk masuk EAEU.", desc_en: "According to TR CU 021/2011 (food safety). Mandatory for EAEU entry.", link: "https://eec.eaeunion.org/" }
+            ],
+            risks: [
+                { title_id: "Risiko 1: Legalitas Sertifikat Halal", title_en: "Risk 1: Halal Certificate Validity", desc_id: "Sertifikat halal hanya berlaku 4 tahun dan harus diterjemahkan ke bahasa Rusia oleh penerjemah tersumpah.", desc_en: "Halal certificate is only valid for 4 years and must be translated into Russian by a sworn translator." },
+                { title_id: "Risiko 2: Perubahan Regulasi EAEU", title_en: "Risk 2: EAEU Regulation Changes", desc_id: "Regulasi teknis EAEU dapat berubah. Pantau terus melalui LAMANSITU Kemendag.", desc_en: "EAEU technical regulations can change. Monitor via LAMANSITU Kemendag." },
+                { title_id: "Risiko 3: Penolakan di Bea Cukai", title_en: "Risk 3: Customs Rejection", desc_id: "Dokumen yang tidak lengkap atau label yang salah bisa menyebabkan penolakan di bea cukai Rusia.", desc_en: "Incomplete documents or incorrect labels can cause rejection at Russian customs." }
+            ]
+        },
+        palm: {
+            name_id: "Minyak Sawit (Palm Oil) - HS 1511",
+            name_en: "Palm Oil - HS 1511",
+            marketNote_id: "Nilai ekspor minyak sawit ke Rusia 2024: USD 733,9 juta (55.8% dari total ekspor RI ke Rusia).",
+            marketNote_en: "Palm oil exports to Russia 2024: USD 733.9 million (55.8% of Indonesia's total exports to Russia).",
+            requirements: [
+                { title_id: "EAC Certification", title_en: "EAC Certification", desc_id: "TR CU 024/2011 (tentang produk minyak dan lemak).", desc_en: "TR CU 024/2011 (about oil and fat products).", link: "https://eec.eaeunion.org/" },
+                { title_id: "Certificate of Analysis", title_en: "Certificate of Analysis", desc_id: "Analisis kadar asam lemak bebas, kadar air, impurities.", desc_en: "Analysis of free fatty acid content, water content, impurities.", link: null },
+                { title_id: "Certificate of Origin (Form A)", title_en: "Certificate of Origin (Form A)", desc_id: "Untuk preferensi tarif GSP.", desc_en: "For GSP tariff preferences.", link: "https://www.kemendag.go.id" }
+            ],
+            risks: [
+                { title_id: "Risiko 1: Fluktuasi Harga Global", title_en: "Risk 1: Global Price Fluctuation", desc_id: "Harga CPO sangat dipengaruhi pasar global dan kebijakan anti-dumping.", desc_en: "CPO prices are heavily influenced by global markets and anti-dumping policies." },
+                { title_id: "Risiko 2: Standar Mutu EAEU", title_en: "Risk 2: EAEU Quality Standards", desc_id: "Kadar asam lemak bebas (FFA) harus di bawah standar EAEU.", desc_en: "Free fatty acid (FFA) content must be below EAEU standards." },
+                { title_id: "Risiko 3: Pembatasan Impor", title_en: "Risk 3: Import Restrictions", desc_id: "Rusia dapat memberlakukan kuota atau bea masuk tambahan.", desc_en: "Russia may impose quotas or additional import duties." }
+            ]
+        },
+        textile: {
+            name_id: "Tekstil & Pakaian Jadi - HS 61-64",
+            name_en: "Textile & Garments - HS 61-64",
+            marketNote_id: "Batik Indonesia memiliki potensi pasar di Rusia sebagai produk budaya premium.",
+            marketNote_en: "Indonesian batik has market potential in Russia as a premium cultural product.",
+            requirements: [
+                { title_id: "EAC Certification", title_en: "EAC Certification", desc_id: "TR CU 017/2011 (tentang keamanan produk tekstil). Wajib uji kandungan bahan kimia.", desc_en: "TR CU 017/2011 (safety of textile products). Mandatory chemical content testing.", link: "https://eec.eaeunion.org/" },
+                { title_id: "Label Bahasa Rusia", title_en: "Russian Label", desc_id: "Komposisi serat, petunjuk perawatan, ukuran, negara asal dalam bahasa Rusia.", desc_en: "Fiber composition, care instructions, size, country of origin in Russian.", link: null },
+                { title_id: "Deklarasi Kesesuaian", title_en: "Declaration of Conformity", desc_id: "Dokumen deklarasi bahwa produk memenuhi standar EAEU.", desc_en: "Declaration document that the product meets EAEU standards.", link: null }
+            ],
+            risks: [
+                { title_id: "Risiko 1: Kandungan Bahan Kimia", title_en: "Risk 1: Chemical Content", desc_id: "Zat pewarna dan formaldehida harus sesuai batas aman EAEU.", desc_en: "Dyes and formaldehyde must comply with EAEU safe limits." },
+                { title_id: "Risiko 2: Pemalsuan Produk", title_en: "Risk 2: Counterfeit Products", desc_id: "Batik Indonesia rentan dipalsukan. Lindungi hak kekayaan intelektual.", desc_en: "Indonesian batik is vulnerable to counterfeiting. Protect intellectual property rights." },
+                { title_id: "Risiko 3: Persaingan dengan China", title_en: "Risk 3: Competition with China", desc_id: "China dan Vietnam memiliki harga lebih kompetitif untuk tekstil massal.", desc_en: "China and Vietnam have more competitive prices for mass textiles." }
+            ]
+        },
+        processed: {
+            name_id: "Makanan Olahan (Processed Food) - HS 21",
+            name_en: "Processed Food - HS 21",
+            marketNote_id: "Makanan ringan halal dan mie instan Indonesia mulai masuk supermarket Rusia.",
+            marketNote_en: "Indonesian halal snacks and instant noodles are entering Russian supermarkets.",
+            requirements: [
+                { title_id: "Sertifikasi Halal", title_en: "Halal Certification", desc_id: "Wajib dari BPJPH, terjemahan Rusia.", desc_en: "Mandatory from BPJPH, Russian translation.", link: "https://halal.go.id" },
+                { title_id: "State Registration (SGR)", title_en: "State Registration (SGR)", desc_id: "Untuk produk pangan tertentu, perlu registrasi ke Rospotrebnadzor.", desc_en: "For certain food products, registration with Rospotrebnadzor is required.", link: "https://www.rospotrebnadzor.ru" },
+                { title_id: "EAC Certification", title_en: "EAC Certification", desc_id: "TR CU 021/2011, 022/2011, 023/2011.", desc_en: "TR CU 021/2011, 022/2011, 023/2011.", link: "https://eec.eaeunion.org/" }
+            ],
+            risks: [
+                { title_id: "Risiko 1: Kadaluarsa", title_en: "Risk 1: Expiration", desc_id: "Makanan olahan memiliki masa simpan terbatas. Pastikan rantai dingin.", desc_en: "Processed foods have limited shelf life. Ensure cold chain." },
+                { title_id: "Risiko 2: Kandungan Bahan Tambahan", title_en: "Risk 2: Additive Content", desc_id: "Beberapa bahan tambahan pangan dilarang di EAEU.", desc_en: "Some food additives are banned in EAEU." },
+                { title_id: "Risiko 3: Label Gizi", title_en: "Risk 3: Nutritional Label", desc_id: "Label gizi harus sesuai format yang ditentukan EAEU.", desc_en: "Nutritional labels must follow EAEU-specified format." }
+            ]
+        },
+        spices: {
+            name_id: "Rempah (Spices) - HS 09",
+            name_en: "Spices - HS 09",
+            marketNote_id: "Indonesia adalah produsen pala terbesar dunia (75% market share). Rempah Indonesia memiliki reputasi baik di Rusia.",
+            marketNote_en: "Indonesia is the world's largest nutmeg producer (75% market share). Indonesian spices have a good reputation in Russia.",
+            requirements: [
+                { title_id: "Sertifikasi Halal", title_en: "Halal Certification", desc_id: "Wajib untuk rempah yang dikonsumsi manusia.", desc_en: "Mandatory for spices consumed by humans.", link: "https://halal.go.id" },
+                { title_id: "Phytosanitary Certificate", title_en: "Phytosanitary Certificate", desc_id: "Dari Karantina Pertanian.", desc_en: "From Agricultural Quarantine.", link: "https://karantina.pertanian.go.id" },
+                { title_id: "Pesticide Residue Test", title_en: "Pesticide Residue Test", desc_id: "Uji batas maksimum residu pestisida sesuai standar EAEU. Detail lengkap cek LAMANSITU Kemendag.", desc_en: "Test for maximum pesticide residue limits according to EAEU standards. Check LAMANSITU Kemendag for details.", link: "https://lamansitu.kemendag.go.id" }
+            ],
+            risks: [
+                { title_id: "Risiko 1: Residu Pestisida", title_en: "Risk 1: Pesticide Residues", desc_id: "Batas maksimum residu (BMR) pestisida sangat ketat di EAEU.", desc_en: "Maximum residue limits (MRL) for pesticides are very strict in EAEU." },
+                { title_id: "Risiko 2: Kontaminasi Aflatoksin", title_en: "Risk 2: Aflatoxin Contamination", desc_id: "Rempah dari daerah lembab rentan aflatoksin.", desc_en: "Spices from humid areas are susceptible to aflatoxin." },
+                { title_id: "Risiko 3: Pemalsuan Rempah", title_en: "Risk 3: Spice Adulteration", desc_id: "Pemalsuan dengan bahan lain dapat menyebabkan penolakan.", desc_en: "Adulteration with other materials can cause rejection." }
+            ]
+        },
+        handicraft: {
+            name_id: "Kerajinan (Handicraft) - HS 44, 97",
+            name_en: "Handicraft - HS 44, 97",
+            marketNote_id: "Produk kerajinan tangan Indonesia (ukir kayu, anyaman, perak) dihargai sebagai produk autentik.",
+            marketNote_en: "Indonesian handicrafts (wood carving, weaving, silver) are valued as authentic products.",
+            requirements: [
+                { title_id: "ISPM 15 (Wood Packaging)", title_en: "ISPM 15 (Wood Packaging)", desc_id: "Jika menggunakan kemasan kayu, harus diberi perlakuan panas dan stempel ISPM 15.", desc_en: "If using wood packaging, must be heat-treated and stamped with ISPM 15.", link: "https://www.ippc.int" },
+                { title_id: "Country of Origin Label", title_en: "Country of Origin Label", desc_id: "Label 'Made in Indonesia' dalam bahasa Rusia.", desc_en: "'Made in Indonesia' label in Russian.", link: null },
+                { title_id: "Customs Valuation", title_en: "Customs Valuation", desc_id: "Hindari undervaluation (harga terlalu rendah) untuk menghindari pemeriksaan ulang.", desc_en: "Avoid undervaluation to avoid reinspection.", link: null }
+            ],
+            risks: [
+                { title_id: "Risiko 1: Kayu Illegal", title_en: "Risk 1: Illegal Wood", desc_id: "Pastikan kayu berasal dari sumber legal (FLEGT/V-Legal).", desc_en: "Ensure wood comes from legal sources (FLEGT/V-Legal)." },
+                { title_id: "Risiko 2: Hak Kekayaan Intelektual", title_en: "Risk 2: Intellectual Property", desc_id: "Desain kerajinan rentan ditiru di pasar Rusia.", desc_en: "Craft designs are vulnerable to copying in the Russian market." },
+                { title_id: "Risiko 3: Kerusakan Pengiriman", title_en: "Risk 3: Shipping Damage", desc_id: "Produk kerajinan rapuh dan perlu packing khusus.", desc_en: "Handicrafts are fragile and need special packing." }
+            ]
+        },
+        fishery: {
+            name_id: "Perikanan (Fishery) - HS 03",
+            name_en: "Fishery - HS 03",
+            marketNote_id: "Ekspor produk perikanan Indonesia ke Rusia 2024: USD 19,2 juta. Udang beku dan tuna memiliki permintaan tinggi.",
+            marketNote_en: "Indonesia's fishery exports to Russia 2024: USD 19.2 million. Frozen shrimp and tuna are in high demand.",
+            requirements: [
+                { title_id: "Veterinary Certificate", title_en: "Veterinary Certificate", desc_id: "Dari otoritas veteriner Indonesia (Fish Quarantine).", desc_en: "From Indonesian veterinary authority (Fish Quarantine).", link: "https://kkp.go.id" },
+                { title_id: "EAC Certification", title_en: "EAC Certification", desc_id: "TR CU 021/2011 dan TR CU 022/2011.", desc_en: "TR CU 021/2011 and TR CU 022/2011.", link: "https://eec.eaeunion.org/" },
+                { title_id: "Halal Certification", title_en: "Halal Certification", desc_id: "Untuk produk olahan perikanan.", desc_en: "For processed fishery products.", link: "https://halal.go.id" }
+            ],
+            risks: [
+                { title_id: "Risiko 1: Rantai Dingin", title_en: "Risk 1: Cold Chain", desc_id: "Produk perikanan sangat sensitif terhadap suhu. Rantai dingin harus terjaga.", desc_en: "Fishery products are very temperature sensitive. Cold chain must be maintained." },
+                { title_id: "Risiko 2: Residu Logam Berat", title_en: "Risk 2: Heavy Metal Residues", desc_id: "Kandungan merkuri dan kadmium harus di bawah batas EAEU.", desc_en: "Mercury and cadmium content must be below EAEU limits." },
+                { title_id: "Risiko 3: Pembatasan Impor", title_en: "Risk 3: Import Restrictions", desc_id: "Rusia dapat memberlakukan embargo produk perikanan dari negara tertentu.", desc_en: "Russia may impose embargoes on fishery products from certain countries." }
+            ]
+        }
+    };
+
+    // ==================== CHATBOT RESPONSES ====================
+    const botResponses = {
+        halal: {
+            id: `🕌 **Sertifikasi Halal untuk Ekspor ke Rusia**
+
+**Persyaratan:**
+| Item | Keterangan |
+|------|-------------|
+| Lembaga sertifikasi | BPJPH (Indonesia) - otoritas resmi |
+| Masa berlaku | 4 tahun |
+| Penerjemahan | Harus diterjemahkan ke bahasa Rusia |
+| Waktu proses | 2-4 bulan |
+| Biaya | Rp 3-15 juta |
+
+**Link:** https://halal.go.id`,
+            en: `🕌 **Halal Certification for Export to Russia**
+
+**Requirements:**
+| Item | Details |
+|------|---------|
+| Certifying body | BPJPH (Indonesia) |
+| Validity | 4 years |
+| Translation | Must be translated to Russian |
+| Processing time | 2-4 months |
+| Cost | IDR 3-15 million |
+
+**Link:** https://halal.go.id`
+        },
+        eac: {
+            id: `✅ **Sertifikasi EAC (Eurasian Conformity)**
+
+**Regulasi Teknis (TR CU):**
+| Produk | TR CU |
+|--------|-------|
+| Makanan | TR CU 021/2011 |
+| Tekstil | TR CU 017/2011 |
+
+**Waktu:** 3-6 bulan | **Biaya:** USD 2.000-10.000
+
+**Link:** https://eec.eaeunion.org/`,
+            en: `✅ **EAC Certification (Eurasian Conformity)**
+
+**Technical Regulations (TR CU):**
+| Product | TR CU |
+|---------|-------|
+| Food | TR CU 021/2011 |
+| Textiles | TR CU 017/2011 |
+
+**Time:** 3-6 months | **Cost:** USD 2,000-10,000
+
+**Link:** https://eec.eaeunion.org/`
+        },
+        dokumen: {
+            id: `📋 **Dokumen Ekspor ke Rusia**
+
+**Wajib:**
+1. Commercial Invoice
+2. Packing List
+3. Bill of Lading
+4. Certificate of Origin (Form A)
+5. EAC Certificate
+
+**Tempat:** Kemendag (COO), BPJPH (Halal), Karantina (Phytosanitary)`,
+            en: `📋 **Required Export Documents to Russia**
+
+**Mandatory:**
+1. Commercial Invoice
+2. Packing List
+3. Bill of Lading
+4. Certificate of Origin (Form A)
+5. EAC Certificate
+
+**Where:** Ministry of Trade (COO), BPJPH (Halal), Quarantine (Phytosanitary)`
+        },
+        bea_masuk: {
+            id: `💰 **Bea Masuk Rusia**
+
+| Produk | Duty |
+|--------|------|
+| Kopi roasted | 8-15% |
+| Minyak Sawit | 5-8% |
+| Tekstil | 10-15% |
+
+**VAT:** 20% | **GSP:** hingga 25% dengan Form A`,
+            en: `💰 **Import Duties to Russia**
+
+| Product | Duty |
+|---------|------|
+| Roasted Coffee | 8-15% |
+| Palm Oil | 5-8% |
+| Textiles | 10-15% |
+
+**VAT:** 20% | **GSP:** up to 25% with Form A`
+        },
+        importir_kopi: {
+            id: `🤝 **Importir Kopi di Moskow**
+
+• Paulig Russia: procurement@paulig.ru
+• KLD Coffee: andrey@kld-coffee.ru
+• Orimi Trade: mail@orimitrade.ru
+
+**Event:** WorldFood Moscow (Sep), Prodexpo (Feb)`,
+            en: `🤝 **Coffee Importers in Moscow**
+
+• Paulig Russia: procurement@paulig.ru
+• KLD Coffee: andrey@kld-coffee.ru
+• Orimi Trade: mail@orimitrade.ru
+
+**Events:** WorldFood Moscow (Sep), Prodexpo (Feb)`
+        },
+        importir_tekstil: {
+            id: `👕 **Pembeli Tekstil di Rusia**
+
+• Melon Fashion: info@melonfashion.ru
+• LaModa: burkhard.binder@lamoda.ru
+
+**Platform:** Wildberries, Ozon Global
+
+**Tips:** Posisikan batik sebagai luxury product.`,
+            en: `👕 **Textile Buyers in Russia**
+
+• Melon Fashion: info@melonfashion.ru
+• LaModa: burkhard.binder@lamoda.ru
+
+**Platforms:** Wildberries, Ozon Global
+
+**Tips:** Position batik as luxury product.`
+        },
+        platform_b2b: {
+            id: `🌐 **Platform B2B Rusia**
+
+**B2B:** ProPartner.ru, Pulscen.ru, Torgi.ru
+
+**Marketplace:** Wildberries, Ozon Global (English support)
+
+**Mulai di Ozon Global:** seller.ozon.ru`,
+            en: `🌐 **Russian B2B Platforms**
+
+**B2B:** ProPartner.ru, Pulscen.ru, Torgi.ru
+
+**Marketplaces:** Wildberries, Ozon Global (English support)
+
+**Start on Ozon Global:** seller.ozon.ru`
+        },
+        kbri_moscow: {
+            id: `📞 **Kontak KBRI Moscow**
+
+📧 moscow.kbri@kemlu.go.id
+📞 +7 (495) 951-9549 to 51
+📍 Novokuznetskaya Ulitsa No. 12, Moscow
+
+**Layanan:** Konsultasi ekspor, buyer matchmaking, informasi pasar`,
+            en: `📞 **KBRI Moscow Contact**
+
+📧 moscow.kbri@kemlu.go.id
+📞 +7 (495) 951-9549 to 51
+📍 Novokuznetskaya Ulitsa No. 12, Moscow
+
+**Services:** Export consultation, buyer matchmaking, market information`
+        },
+        payment: {
+            id: `💸 **Pembayaran ke Rusia**
+
+**Metode:**
+1. Bank Intermediary (UAE, China, Turkey)
+2. Cryptocurrency (USDT, Bitcoin)
+3. Letter of Credit
+
+**Bank RI:** Mandiri (terbatas), BNI (terbatas)`,
+            en: `💸 **Payment to Russia**
+
+**Methods:**
+1. Intermediary Banks (UAE, China, Turkey)
+2. Cryptocurrency (USDT, Bitcoin)
+3. Letter of Credit
+
+**RI Banks:** Mandiri (limited), BNI (limited)`
+        },
+        logistik: {
+            id: `🚢 **Jalur Logistik**
+
+**Laut:** 25-45 hari
+• Surabaya → Vladivostok → Moscow
+• Surabaya → St. Petersburg
+
+**Udara:** 1-2 hari
+• Jakarta → Moscow (Aeroflot, Turkish Airlines)`,
+            en: `🚢 **Logistics Routes**
+
+**Sea:** 25-45 days
+• Surabaya → Vladivostok → Moscow
+• Surabaya → St. Petersburg
+
+**Air:** 1-2 days
+• Jakarta → Moscow (Aeroflot, Turkish Airlines)`
+        },
+        asuransi: {
+            id: `🛡️ **Asuransi Ekspor**
+
+**Alternatif:**
+1. LPEI (lpei.co.id)
+2. Ingosstrakh (Rusia)
+3. Sogaz (Rusia)
+
+**Tips:** Diskusikan pembagian risiko dengan buyer.`,
+            en: `🛡️ **Export Insurance**
+
+**Alternatives:**
+1. LPEI (lpei.co.id)
+2. Ingosstrakh (Russia)
+3. Sogaz (Russia)
+
+**Tips:** Discuss risk sharing with buyer.`
+        },
+        konsumsi_kopi: {
+            id: `☕ **Konsumsi Kopi per Kota**
+
+| Kota | Ton/tahun |
+|------|-----------|
+| Moscow | 18,500 |
+| St. Petersburg | 9,800 |
+| Yekaterinburg | 4,200 |
+| Novosibirsk | 3,800 |
+| Kazan | 3,100 |
+
+**Strategi:** Mulai dari Moscow & St. Petersburg.`,
+            en: `☕ **Coffee Consumption by City**
+
+| City | Tons/year |
+|------|-----------|
+| Moscow | 18,500 |
+| St. Petersburg | 9,800 |
+| Yekaterinburg | 4,200 |
+| Novosibirsk | 3,800 |
+| Kazan | 3,100 |
+
+**Strategy:** Start with Moscow & St. Petersburg.`
+        },
+        peluang_produk: {
+            id: `📈 **Produk dengan Peluang Tertinggi**
+
+1. Kopi (+23% growth)
+2. Makanan Olahan
+3. Rempah (75% pala dunia)
+4. Tekstil/Batik (UNESCO)
+5. Perikanan
+
+**Sumber:** DEI 2024 KBRI Moskow`,
+            en: `📈 **Products with Highest Opportunities**
+
+1. Coffee (+23% growth)
+2. Processed Food
+3. Spices (75% world nutmeg)
+4. Textile/Batik (UNESCO)
+5. Fishery
+
+**Source:** DEI 2024 KBRI Moscow`
+        },
+        brics: {
+            id: `🌏 **BRICS untuk Ekspor**
+
+Indonesia bergabung Jan 2025.
+
+**Manfaat:**
+1. Sistem Pembayaran BRICS
+2. BRICS Business Council
+3. New Development Bank
+
+**Sumber:** Kemlu RI, 2025`,
+            en: `🌏 **BRICS for Exports**
+
+Indonesia joined Jan 2025.
+
+**Benefits:**
+1. BRICS Payment System
+2. BRICS Business Council
+3. New Development Bank
+
+**Source:** Ministry of Foreign Affairs RI, 2025`
+        }
+    };
+
+    // DOM Elements
+    const productSelect = document.getElementById('productSelect');
+    const requirementsContainer = document.getElementById('requirementsContainer');
+    const chatMessagesDiv = document.getElementById('chatMessages');
+    const chatInput = document.getElementById('chatInput');
+    const sendBtn = document.getElementById('sendBtn');
+    let isWaiting = false;
+
+    function updateSuggestionButtons() {
+        const btns = [
+            { id: 'halal', text: texts[currentLang].btn_halal },
+            { id: 'eac', text: texts[currentLang].btn_eac },
+            { id: 'dokumen', text: texts[currentLang].btn_dokumen },
+            { id: 'bea_masuk', text: texts[currentLang].btn_bea_masuk },
+            { id: 'importir_kopi', text: texts[currentLang].btn_importir_kopi },
+            { id: 'importir_tekstil', text: texts[currentLang].btn_importir_tekstil },
+            { id: 'platform_b2b', text: texts[currentLang].btn_platform_b2b },
+            { id: 'kbri_moscow', text: texts[currentLang].btn_kbri_moscow },
+            { id: 'payment', text: texts[currentLang].btn_payment },
+            { id: 'logistik', text: texts[currentLang].btn_logistik },
+            { id: 'asuransi', text: texts[currentLang].btn_asuransi },
+            { id: 'konsumsi_kopi', text: texts[currentLang].btn_konsumsi_kopi },
+            { id: 'peluang_produk', text: texts[currentLang].btn_peluang_produk },
+            { id: 'brics', text: texts[currentLang].btn_brics }
+        ];
+        btns.forEach(btn => {
+            const element = document.querySelector(`.suggestion-btn[data-question="${btn.id}"]`);
+            if (element) element.innerText = btn.text;
+        });
+    }
+
+    function displayRequirements(productKey, lang = currentLang) {
+        const data = productRequirements[productKey];
+        if (!data) return;
+        
+        const marketNote = lang === 'id' ? data.marketNote_id : data.marketNote_en;
+        
+        let html = `<div style="margin-bottom: 1rem; padding: 0.8rem; background: #eef2fa; border-radius: 12px;">
+                        <i class="fas fa-chart-line"></i> <strong>${lang === 'id' ? 'Catatan Pasar:' : 'Market Note:'}</strong> ${marketNote}
+                    </div>`;
+        
+        html += `<div style="margin-bottom: 0.8rem;"><strong>${lang === 'id' ? '📋 Persyaratan Ekspor:' : '📋 Export Requirements:'}</strong></div>`;
+        data.requirements.forEach(req => {
+            const title = lang === 'id' ? req.title_id : req.title_en;
+            const desc = lang === 'id' ? req.desc_id : req.desc_en;
+            html += `<div class="requirement-item">
+                        <div class="requirement-title"><i class="fas fa-check-circle"></i> ${title}</div>
+                        <div class="requirement-desc">${desc}</div>`;
+            if (req.link) {
+                html += `<a href="${req.link}" target="_blank" class="requirement-link"><i class="fas fa-external-link-alt"></i> ${req.link.replace('https://', '')}</a>`;
+            } else {
+                html += `<span class="requirement-link"><i class="fas fa-info-circle"></i> ${lang === 'id' ? 'Detail: cek LAMANSITU Kemendag' : 'Details: check LAMANSITU Kemendag'}</span>`;
+            }
+            html += `</div>`;
+        });
+        
+        html += `<div style="margin-top: 1rem; margin-bottom: 0.5rem;"><strong>${lang === 'id' ? '⚠️ 3 Risiko Kepatuhan:' : '⚠️ Top 3 Compliance Risks:'}</strong></div>`;
+        data.risks.forEach(risk => {
+            const title = lang === 'id' ? risk.title_id : risk.title_en;
+            const desc = lang === 'id' ? risk.desc_id : risk.desc_en;
+            html += `<div class="risk-item">
+                        <div class="risk-title"><i class="fas fa-shield-alt"></i> ${title}</div>
+                        <div class="risk-desc">${desc}</div>
+                    </div>`;
+        });
+        
+        requirementsContainer.innerHTML = html;
+    }
+
+    function addMessage(text, isUser = false) {
+        const msgDiv = document.createElement('div');
+        msgDiv.className = `message ${isUser ? 'user-msg' : ''}`;
+        if (isUser) {
+            msgDiv.innerHTML = `<div class="bubble">${escapeHtml(text)}</div>`;
+        } else {
+            msgDiv.innerHTML = `<div class="bot-msg"><i class="fas fa-robot" style="margin-right: 8px;"></i>${text.replace(/\n/g, '<br>')}</div>`;
+        }
+        chatMessagesDiv.appendChild(msgDiv);
+        chatMessagesDiv.scrollTop = chatMessagesDiv.scrollHeight;
+    }
+
+    function addTyping() {
+        const typing = document.createElement('div');
+        typing.className = 'message';
+        typing.id = 'typingIndicator';
+        const typingText = currentLang === 'id' ? 'Sedang mencari informasi...' : 'Searching for information...';
+        typing.innerHTML = `<div class="typing-indicator" style="display: flex; align-items: center; gap: 8px; padding: 8px 16px; background: #eef2f9; border-radius: 24px; width: fit-content;">
+                            <i class="fas fa-spinner fa-pulse"></i> ${typingText}
+                           </div>`;
+        chatMessagesDiv.appendChild(typing);
+        chatMessagesDiv.scrollTop = chatMessagesDiv.scrollHeight;
+    }
+
+    function removeTyping() {
+        const el = document.getElementById('typingIndicator');
+        if (el) el.remove();
+    }
+
+    function escapeHtml(str) {
+        return str.replace(/[&<>]/g, m => m === '&' ? '&amp;' : m === '<' ? '&lt;' : '&gt;');
+    }
+
+    async function handleSuggestion(questionId) {
+        const btn = document.querySelector(`.suggestion-btn[data-question="${questionId}"]`);
+        const questionText = btn ? btn.innerText : questionId;
+        const responseObj = botResponses[questionId];
+        
+        if (responseObj) {
+            const response = currentLang === 'id' ? responseObj.id : responseObj.en;
+            addMessage(questionText, true);
+            addTyping();
+            setTimeout(() => {
+                removeTyping();
+                addMessage(response, false);
+                isWaiting = false;
+            }, 300);
+        } else {
+            addMessage(questionText, true);
+            addTyping();
+            setTimeout(() => {
+                removeTyping();
+                const fallbackMsg = currentLang === 'id' 
+                    ? `📌 Maaf, saya belum punya data untuk pertanyaan itu. Coba gunakan tombol yang tersedia atau hubungi KBRI Moscow.`
+                    : `📌 Sorry, I don't have data for that question. Try using the available buttons or contact KBRI Moscow.`;
+                addMessage(fallbackMsg, false);
+                isWaiting = false;
+            }, 300);
+        }
+    }
+
+    async function handleTextInput() {
+        const userText = chatInput.value.trim();
+        if (!userText || isWaiting) return;
+        
+        addMessage(userText, true);
+        chatInput.value = '';
+        isWaiting = true;
+        addTyping();
+        
+        const lowerText = userText.toLowerCase();
+        let matchedKey = null;
+        if (lowerText.includes('halal')) matchedKey = 'halal';
+        else if (lowerText.includes('eac')) matchedKey = 'eac';
+        else if (lowerText.includes('dokumen')) matchedKey = 'dokumen';
+        else if (lowerText.includes('bea') || lowerText.includes('pajak')) matchedKey = 'bea_masuk';
+        else if (lowerText.includes('importir') && lowerText.includes('kopi')) matchedKey = 'importir_kopi';
+        else if (lowerText.includes('pembayaran') || lowerText.includes('payment')) matchedKey = 'payment';
+        else if (lowerText.includes('logistik')) matchedKey = 'logistik';
+        else if (lowerText.includes('brics')) matchedKey = 'brics';
+        else if (lowerText.includes('kbri') || lowerText.includes('kedutaan')) matchedKey = 'kbri_moscow';
+        
+        if (matchedKey && botResponses[matchedKey]) {
+            const response = currentLang === 'id' ? botResponses[matchedKey].id : botResponses[matchedKey].en;
+            setTimeout(() => {
+                removeTyping();
+                addMessage(response, false);
+                isWaiting = false;
+            }, 300);
+            return;
+        }
+        
+        try {
+            const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent?key=AIzaSyAqBMSSbhnQNeAnbJ_2zRDVNF7iETdTQJw`;
+            const prompt = currentLang === 'id' 
+                ? `Anda asisten ekspor Indonesia ke Rusia. Jawab pertanyaan ini secara singkat dan praktis: ${userText}`
+                : `You are an export assistant for Indonesia-Russia trade. Answer briefly and practically: ${userText}`;
+            const response = await fetch(endpoint, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { temperature: 0.7, maxOutputTokens: 300 } })
+            });
+            const data = await response.json();
+            if (data.candidates && data.candidates[0]?.content?.parts[0]?.text) {
+                removeTyping();
+                addMessage(data.candidates[0].content.parts[0].text, false);
+                isWaiting = false;
+                return;
+            }
+        } catch(e) { console.log(e); }
+        
+        removeTyping();
+        addMessage(currentLang === 'id' 
+            ? `📌 Maaf, saya tidak bisa menjawab itu. Coba gunakan tombol pertanyaan atau hubungi KBRI Moscow.`
+            : `📌 Sorry, I can't answer that. Try using the question buttons or contact KBRI Moscow.`, false);
+        isWaiting = false;
+    }
+
+    function updateUILanguage() {
+        document.getElementById('requirementsTitle').innerHTML = `<i class="fas fa-clipboard-list"></i> <span>${texts[currentLang].requirementsTitle}</span>`;
+        document.getElementById('tradeTitle').innerHTML = `<i class="fas fa-chart-bar"></i> <span>${texts[currentLang].tradeTitle}</span>`;
+        document.getElementById('thProduct').innerText = texts[currentLang].thProduct;
+        document.getElementById('thValue').innerText = texts[currentLang].thValue;
+        document.getElementById('thShare').innerText = texts[currentLang].thShare;
+        document.getElementById('chatTitle').innerHTML = `<i class="fas fa-comment-dots"></i> <span>${texts[currentLang].chatTitle}</span>`;
+        document.getElementById('sendBtnText').innerHTML = `${texts[currentLang].sendBtn} <i class="fas fa-paper-plane"></i>`;
+        document.getElementById('feedbackLabel').innerHTML = `<i class="fas fa-star" style="color:#f5b042;"></i> ${texts[currentLang].feedbackLabel}`;
+        document.getElementById('kbriTitle').innerHTML = `<i class="fas fa-building"></i> <span>${texts[currentLang].kbriTitle}</span>`;
+        
+        // Update KBRI content with proper English translation
+        const kbriContent = document.getElementById('kbriContent');
+        if (currentLang === 'id') {
+            kbriContent.innerHTML = `<i class="fas fa-map-marker-alt"></i> Novokuznetskaya Ulitsa No. 12, Moscow, 119017<br>
+                                    <i class="fas fa-phone"></i> +7 (495) 951-9549 to 51<br>
+                                    <i class="fas fa-envelope"></i> moscow.kbri@kemlu.go.id<br>
+                                    <i class="fas fa-fax"></i> +7 (495) 951-9550<br>
+                                    <i class="fas fa-handshake"></i> <strong>Layanan:</strong> ${texts[currentLang].kbriServices}`;
+        } else {
+            kbriContent.innerHTML = `<i class="fas fa-map-marker-alt"></i> Novokuznetskaya Ulitsa No. 12, Moscow, 119017<br>
+                                    <i class="fas fa-phone"></i> +7 (495) 951-9549 to 51<br>
+                                    <i class="fas fa-envelope"></i> moscow.kbri@kemlu.go.id<br>
+                                    <i class="fas fa-fax"></i> +7 (495) 951-9550<br>
+                                    <i class="fas fa-handshake"></i> <strong>Services:</strong> ${texts[currentLang].kbriServices}`;
+        }
+        
+        document.getElementById('cat1').innerHTML = `<i class="fas fa-certificate"></i> ${texts[currentLang].cat1}`;
+        document.getElementById('cat2').innerHTML = `<i class="fas fa-building"></i> ${texts[currentLang].cat2}`;
+        document.getElementById('cat3').innerHTML = `<i class="fas fa-credit-card"></i> ${texts[currentLang].cat3}`;
+        document.getElementById('cat4').innerHTML = `<i class="fas fa-chart-line"></i> ${texts[currentLang].cat4}`;
+        
+        document.getElementById('insightTitleText').innerText = texts[currentLang].insightTitle;
+        document.getElementById('insightText').innerHTML = texts[currentLang].insightText;
+        document.getElementById('sourceNote').innerHTML = `<i class="fas fa-external-link-alt"></i> ${texts[currentLang].sourceNote}`;
+        
+        updateSuggestionButtons();
+        
+        const tagline = document.getElementById('tagline');
+        tagline.innerText = currentLang === 'id' 
+            ? 'Gerbang Ekspor UMKM Indonesia ke Pasar Rusia | Indonesian SME Export Gateway to Russian Market'
+            : 'Indonesian SME Export Gateway to Russian Market | Gerbang Ekspor UMKM Indonesia ke Pasar Rusia';
+        
+        const welcomeDiv = document.querySelector('#chatMessages .message:first-child .bot-msg');
+        if (welcomeDiv) welcomeDiv.innerHTML = texts[currentLang].welcomeMsg;
+        
+        const growthNote = document.getElementById('growthNote');
+        if (currentLang === 'id') {
+            growthNote.innerHTML = `<i class="fas fa-chart-line" style="color: #1e6b52;"></i> <strong>Tren Pertumbuhan Tertinggi (2020-2024):</strong><br>
+                                    • Coffee, Tea, Spices: <strong>+39.2%</strong> CAGR<br>
+                                    • Cocoa/Chocolate: <strong>+37.3%</strong> CAGR<br>
+                                    <span style="font-size:0.7rem; color:#666;">Sumber: Kemendag Single Data Portal (2025)</span>`;
+        } else {
+            growthNote.innerHTML = `<i class="fas fa-chart-line" style="color: #1e6b52;"></i> <strong>Highest Growth Trends (2020-2024):</strong><br>
+                                    • Coffee, Tea, Spices: <strong>+39.2%</strong> CAGR<br>
+                                    • Cocoa/Chocolate: <strong>+37.3%</strong> CAGR<br>
+                                    <span style="font-size:0.7rem; color:#666;">Source: Kemendag Single Data Portal (2025)</span>`;
+        }
+        
+        const tradeTableBody = document.getElementById('tradeTableBody');
+        if (currentLang === 'en') {
+            tradeTableBody.innerHTML = `
+                <tr><td>Palm Oil</td><td>HS15</td><td>733.9 million</td><td>55.8%</td></tr>
+                <tr><td>Cocoa</td><td>HS18</td><td>140.0 million</td><td>10.7%</td></tr>
+                <tr><td>Coffee, Spices</td><td>HS09</td><td>116.0 million</td><td>8.8%</td></tr>
+                <tr><td>Rubber</td><td>HS40</td><td>64.7 million</td><td>4.9%</td></tr>
+                <tr><td>Processed Food</td><td>HS21</td><td>33.2 million</td><td>2.5%</td></tr>
+            `;
+        } else {
+            tradeTableBody.innerHTML = `
+                <tr><td>Palm Oil</td><td>HS15</td><td>733,9 juta</td><td>55.8%</td></tr>
+                <tr><td>Cocoa</td><td>HS18</td><td>140,0 juta</td><td>10.7%</td></tr>
+                <tr><td>Coffee, Spices</td><td>HS09</td><td>116,0 juta</td><td>8.8%</td></tr>
+                <tr><td>Rubber</td><td>HS40</td><td>64,7 juta</td><td>4.9%</td></tr>
+                <tr><td>Processed Food</td><td>HS21</td><td>33,2 juta</td><td>2.5%</td></tr>
+            `;
+        }
+        
+        const currentProduct = productSelect.value;
+        displayRequirements(currentProduct, currentLang);
+    }
+
+    // Event Listeners
+    document.querySelectorAll('.suggestion-btn').forEach(btn => {
+        btn.addEventListener('click', () => handleSuggestion(btn.getAttribute('data-question')));
+    });
+    
+    document.querySelectorAll('.feedback-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const rating = btn.getAttribute('data-rating');
+            const stars = '⭐'.repeat(parseInt(rating));
+            document.getElementById('feedbackMsg').innerHTML = currentLang === 'id' 
+                ? `✅ Terima kasih! Rating: ${stars} tercatat.`
+                : `✅ Thank you! Rating: ${stars} recorded.`;
+            setTimeout(() => document.getElementById('feedbackMsg').innerHTML = '', 3000);
+        });
+    });
+    
+    sendBtn.addEventListener('click', handleTextInput);
+    chatInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') handleTextInput(); });
+    productSelect.addEventListener('change', (e) => displayRequirements(e.target.value, currentLang));
+    
+    document.getElementById('langId').addEventListener('click', () => {
+        currentLang = 'id';
+        document.getElementById('langId').classList.add('active');
+        document.getElementById('langEn').classList.remove('active');
+        updateUILanguage();
+    });
+    
+    document.getElementById('langEn').addEventListener('click', () => {
+        currentLang = 'en';
+        document.getElementById('langEn').classList.add('active');
+        document.getElementById('langId').classList.remove('active');
+        updateUILanguage();
+    });
+    
+    displayRequirements('coffee', 'id');
+    console.log("✅ Nusantara Gateway Ready - Bilingual system with balanced columns");
+</script>
+</body>
+</html>
